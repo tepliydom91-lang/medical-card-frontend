@@ -7,7 +7,6 @@ import Select from "../select/Select.js";
 import Textarea from "../textarea/Textarea.js";
 import { cardList } from "../cards/index.js";
 import pagination from "../pagination/Pagination.js";
-// Добавлено: показываем пользователю ошибки серверной валидации и запросов.
 import { showFormError } from "../../utils/formErrors.js";
 
 class Modal {
@@ -31,7 +30,6 @@ class Modal {
             e.stopPropagation();
         });
 
-        // this.button = new Button({ title: 'x', className: 'modal-close', onClick: ()=> this.modalClose() })
         this.button = new Button({ title: 'x', className: 'modal-close', id: 'modalClose', onClick: this.modalClose.bind(this) })
         this.divModal.append(this.button.render())
         this.divModal.insertAdjacentHTML('beforeend', `

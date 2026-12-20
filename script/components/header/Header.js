@@ -30,7 +30,6 @@ class Header {
         }
 
         
-        // Добавлено: используем собственный SVG-логотип Medical Card в шапке.
         this.header.insertAdjacentHTML('beforeend',
             `  
                 <a href="/">
@@ -45,11 +44,3 @@ class Header {
 }
 
 export default new Header()
-
-    // using in Header
-//  class container {
-    // <div>
-        // href 
-        //button modal
-    // <div/>
-//  }

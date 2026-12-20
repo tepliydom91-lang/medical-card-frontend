@@ -1,7 +1,8 @@
 class API {
     constructor() {
         this.token = localStorage.getItem("token") || null;
-        this.baseURL = "http://localhost:3000/api";
+        this.baseURL = "https://medical-card-backend-production.up.railway.app/api"
+        // this.baseURL = "http://localhost:3000/api";
 
         this.URLS = {
             auth: {
@@ -73,7 +74,6 @@ class API {
     }
 
     createQueryParams(params) {
-        // Добавлено: безопасно кодируем параметры запроса и исключаем невыбранные фильтры.
         return new URLSearchParams(
             Object.entries(params).filter(([, value]) => value !== '' && value !== null && value !== undefined)
         ).toString();
@@ -172,7 +172,6 @@ class API {
 
             const data = await response.json();
 
-            // Добавлено: удаляем истёкший или отклонённый токен, чтобы не сохранять устаревшую авторизацию.
             if (!response.ok || data.status === 'fail') {
                 localStorage.removeItem("token")
                 this.token = null
@@ -193,5 +192,4 @@ class API {
 }
 
 
-//  singleton
 export default new API();

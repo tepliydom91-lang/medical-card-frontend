@@ -1,4 +1,3 @@
-// Добавлено: общие функции для отображения ошибок валидации и запросов API в формах.
 export function clearFormErrors(form) {
     form.querySelectorAll('.form-error-summary, .field-error').forEach((element) => element.remove());
     form.querySelectorAll('[aria-invalid="true"]').forEach((field) => {

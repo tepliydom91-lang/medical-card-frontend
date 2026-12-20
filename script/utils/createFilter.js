@@ -5,7 +5,6 @@ import Select from "../components/select/Select.js"
 import Filter from "../components/filter/Filter.js"
 import pagination from "../components/pagination/Pagination.js"
 import api from "../API/api.js"
-// Добавлено: отображение ошибок запроса фильтра в форме.
 import { showFormError } from "./formErrors.js";
 import { cardList } from "../components/cards/index.js"
 

@@ -80,7 +80,6 @@ class Cards {
 
         li.id = `item-${id}`;
 
-        // Добавлено: кратко и понятно показываем данные пациента и специальность врача.
         const summary = document.createElement('div');
         summary.className = 'card-summary';
 
@@ -121,7 +120,6 @@ class Cards {
                     button.textContent = 'hidden'
                     const response = await api.getById('getCards', id);
 
-                    // Добавлено: отображаем подписанные поля, данные по специальности и бейдж приоритета.
                     const div = document.createElement('div');
                     div.id = id;
                     div.className = 'card-details';
@@ -195,7 +193,6 @@ class Cards {
             type: 'button',
             onClick: () => {
                 this._id = id
-                // deleteCardModal.id = this._id;
                 deleteCardModal.modalOpen()
             }
         }).render();
@@ -234,7 +231,6 @@ class Cards {
     }
 
     addCard(card) {
-        // Добавлено: создаём список при необходимости и сразу добавляем в него новую карточку.
         if (!this.ul) {
             this.ul = document.createElement('ul');
             this.parent.append(this.ul);
