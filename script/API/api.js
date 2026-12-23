@@ -1,8 +1,9 @@
 class API {
     constructor() {
         this.token = localStorage.getItem("token") || null;
-        this.baseURL = "https://medical-card-backend-production.up.railway.app/api"
-        // this.baseURL = "http://localhost:3000/api";
+        this.user = null;
+        // this.baseURL = "https://medical-card-backend-production.up.railway.app/api"
+        this.baseURL = "http://localhost:3000/api";
 
         this.URLS = {
             auth: {
@@ -154,6 +155,7 @@ class API {
 
         const data = await this.parseResponse(response);
         this.token = data.token;
+        this.user = data.user;
         localStorage.setItem("token", this.token);
         return this.token;
     }
@@ -175,8 +177,10 @@ class API {
             if (!response.ok || data.status === 'fail') {
                 localStorage.removeItem("token")
                 this.token = null
+                this.user = null
             } else {
                 this.token = data.token;
+                this.user = data.user;
 
                 localStorage.setItem("token", this.token);
             }
@@ -185,6 +189,7 @@ class API {
         } catch (error) {
             localStorage.removeItem("token")
             this.token = null
+            this.user = null
     }
 
     }

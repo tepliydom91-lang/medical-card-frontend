@@ -52,7 +52,7 @@ function createFilter() {
                 const selects = e.target.querySelectorAll('select')
                 const formData = [...inputs, ...selects].reduce((acc, cur) => {
                     if (cur.type === 'checkbox') {
-                        acc[cur.name] = cur.checked
+                        if (cur.checked) acc[cur.name] = true
                         return acc
                     }
                     acc[cur.name] = cur.value
@@ -85,7 +85,7 @@ function createFilter() {
     toggleButton.setAttribute('aria-controls', form.id);
     toggleButton.setAttribute('aria-expanded', 'false');
 
-    header.append(toggleButton);
+    header.querySelector('#buttonWrapper')?.prepend(toggleButton);
     header.after(filter)
 }
 

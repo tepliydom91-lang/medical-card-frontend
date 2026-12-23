@@ -92,6 +92,7 @@ class Pagination {
         this.getVisiblePages().forEach(element => {
             if (element === '…') {
                 const ellipsis = document.createElement('span');
+                ellipsis.className = 'pagination-ellipsis';
                 ellipsis.textContent = element;
                 ellipsis.setAttribute('aria-hidden', 'true');
                 this.paginationElement.append(ellipsis);

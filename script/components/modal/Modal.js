@@ -47,6 +47,36 @@ class Modal {
         this.modal.classList.remove('show')
     }
 }
+
+function renderAuthenticatedButtons() {
+    const buttonWrapper = document.querySelector('#buttonWrapper');
+    buttonWrapper.innerHTML = '';
+    const userLabel = document.createElement('span');
+    userLabel.className = 'header-user';
+    userLabel.textContent = api.user?.name || '';
+
+    buttonWrapper.append(
+        userLabel,
+        new Button({
+            title: 'Create card',
+            id: 'create-card',
+            className: 'signin',
+            onClick: () => createCardModal.modalOpen(),
+        }).render(),
+        new Button({
+            title: 'Log out',
+            id: 'headerLogout',
+            className: 'logout',
+            onClick: () => {
+                localStorage.removeItem('token');
+                api.token = null;
+                api.user = null;
+                window.location.reload();
+            },
+        }).render()
+    );
+}
+
 const signInModal = new Modal({
     title: 'Sign in', content: new Form({
         inputs: [
@@ -71,13 +101,51 @@ const signInModal = new Modal({
 
                 await api.auth(formData, "signin")
                 signInModal.modalClose()
-                const signIn = document.querySelector('#headerSignin')
-                const button = new Button({
-                    title: 'Create card', id: 'create card', className: 'signin', onClick: () => {
-                        createCardModal.modalOpen()
-                    }
-                }).render()
-                signIn.replaceWith(button);
+                renderAuthenticatedButtons();
+                createFilter()
+                const { data, pagination: dataPagination } = await api.getData("getCards", {
+                    limit: 9,
+                    page: 1,
+                });
+                cardList.render(data);
+                pagination.update(dataPagination);
+            } catch (error) {
+                showFormError(e.target, error);
+            }
+        }
+    })
+});
+const signUpModal = new Modal({
+    title: 'Sign up', content: new Form({
+        inputs: [
+            new Input({ name: 'name', label: 'Full Name', id: 'name', type: 'text', placeholder: 'Full Name' }).render(),
+            new Input({ name: 'email', label: 'Email', id: 'email', type: 'email', placeholder: 'email' }).render(),
+            new Input({ name: 'password', label: 'Password', id: 'password', type: 'password', placeholder: 'password' }).render(),
+            new Input({ name: 'confirmPassword', label: 'Confirm password', id: 'confirmPassword', type: 'password', placeholder: 'Confirm password' }).render()
+        ], buttons: [
+            new Button({ title: 'Sign Up', className: '', id: 'signUp', type: 'submit' }).render(),
+            new Button({
+                title: 'Cancel', className: '', id: 'cancel', onClick: (e) => {
+                    e.preventDefault();
+                    signUpModal.modalClose();
+                }
+            }).render()],
+        onSubmit: async (e) => {
+            e.preventDefault();
+            try {
+                const inputs = e.target.querySelectorAll('input')
+                const formData = [...inputs].reduce((acc, curr) => {
+                    acc[curr.name] = curr.value;
+                    return acc
+                }, {})
+                if(formData.password !== formData.confirmPassword ) {
+                    showFormError(e.target,{ errors:['Passwords do not match.']}) 
+                    return
+                }
+                await api.auth(formData, "signup")
+                signUpModal.modalClose()
+                renderAuthenticatedButtons();
+
                 createFilter()
                 const { data, pagination: dataPagination } = await api.getData("getCards", {
                     limit: 9,
@@ -240,10 +308,14 @@ const createCardModal = new Modal({
                     acc[curr.name] = curr.value
                     return acc
                 }, {})
-
+                const form = e.currentTarget;
                 const data = await api.postData(formData, 'cards/create')
                 cardList.addCard(data)
+                form.reset();
+                form.querySelector('[name="doctor"]').value = '';
+                form.querySelector('.createCardWrapper')?.remove();
                 createCardModal.modalClose();
+
             } catch (error) {
                 showFormError(e.target, error);
             }
@@ -302,7 +374,7 @@ const createCardModal = new Modal({
                             break;
                     }
 
-                    e.target.after(div)
+                    e.target.before(div)
 
                 }, options: [
                     { value: '', text: 'Choose a doctor' },
@@ -314,11 +386,14 @@ const createCardModal = new Modal({
 
         ],
         buttons: [
-            new Button({ title: 'Create card', className: "", type: 'submit', id: 'createDoctor' }).render(),
+            new Button({ title: 'Create card', className: "", type: 'submit', id: 'createDoctor',onClick: (e) =>{
+
+            } }).render(),
             new Button({
                 title: 'Cancel', className: "", type: 'button', id: 'closeDoctor', onClick: (e) => {
                     e.preventDefault();
                     createCardModal.modalClose();
+
                 }
             }).render()
         ]
@@ -329,5 +404,6 @@ export {
     signInModal,
     createCardModal,
     deleteCardModal,
-    updateCardModal
+    updateCardModal,
+    signUpModal
 }

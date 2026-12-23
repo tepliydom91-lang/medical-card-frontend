@@ -8,9 +8,9 @@ class Cards {
         this.onSave = null;
         this._id = null;
         this.parent = document.querySelector('#root')
-        this.noData = document.createElement('div')
-        this.noData.textContent = 'No date available'
-        this.noData.id = 'noData'
+        this.noData = document.createElement('div');
+        this.noData.id = 'noData';
+        this.noData.textContent = 'No date available';
     }
 
     updateCards(card) {
@@ -34,16 +34,11 @@ class Cards {
            return 
         }
         if (!data.length) {
-            this.ul.innerHTML = '';
-            this.parent.append(this.noData)
+            this.parent.append(this.noData);
             return
         } 
 
-        const divNoData = document.getElementById('noData')
-
-          if (divNoData) {
-            divNoData.remove()
-        }
+        this.noData.remove();
 
         this.cards = data.reduce((acc, curr) => {
             acc[curr.id] = curr;
@@ -75,7 +70,6 @@ class Cards {
 
     renderCard(id) {
         const card = this.cards[id]
-
         const li = document.createElement('li');
 
         li.id = `item-${id}`;
@@ -102,7 +96,7 @@ class Cards {
         const doctorSpecialty = document.createElement('span');
         doctorSpecialty.className = 'card-summary-specialty';
         doctorSpecialty.textContent =
-            doctorSpecialties[card.doctor?.doctor] || card.doctor?.doctor || 'Not specified';
+            doctorSpecialties[card.doctor.doctor] || 'Not specified';
 
         doctorLine.append(doctorLabel, doctorSpecialty);
         summary.append(patientName, doctorLine);
@@ -132,10 +126,11 @@ class Cards {
                         ['Description', response.description],
                         ['Priority', response.priority],
                         ['Doctor', doctor],
+                        ['Visit Date', response.visitDate ? new Date(response.visitDate).toLocaleDateString() : null],
                     ];
 
                     if (doctor === 'dantist') {
-                        fields.push(['Last visit date', response.lastVisitDate]);
+                        fields.push(['Last visit date', response.lastVisitDate?.split('-').reverse().join('.')]);
                     } else if (doctor === 'cardiolog') {
                         fields.push(
                             ['Blood pressure', response.bloodPressure],
@@ -186,6 +181,7 @@ class Cards {
             }
         }).render();
 
+
         const deleteBtn = new Button({
             title: 'delete',
             id: `delete-${id}`,
@@ -231,6 +227,8 @@ class Cards {
     }
 
     addCard(card) {
+        this.noData.remove();
+
         if (!this.ul) {
             this.ul = document.createElement('ul');
             this.parent.append(this.ul);
@@ -242,9 +240,10 @@ class Cards {
         }
 
         if (!this.cardsId.includes(card.id)) {
-            this.cardsId.push(card.id);
-            this.ul.append(this.renderCard(card.id));
+            this.cardsId.unshift(card.id);
+            this.ul.prepend(this.renderCard(card.id));
         }
+
     }
 
     deleteCard(cardId) {

@@ -131,11 +131,40 @@ a:focus-visible {
   object-fit: contain;
 }
 
+#buttonWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.header-user {
+  order: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
 .signin {
   order: 2;
   width: 144px;
   min-width: 144px;
   margin-left: 0;
+}
+
+.logout {
+  order: 3;
+  width: 144px;
+  min-width: 144px;
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.logout:hover {
+  border-color: var(--color-danger-hover);
+  background: var(--color-danger-hover);
 }
 
 .filter {
@@ -152,7 +181,7 @@ a:focus-visible {
   width: 144px;
   min-width: 144px;
   min-height: 42px;
-  margin-left: auto;
+  margin-left: 0;
   border-color: var(--color-primary);
   padding: 7px 12px;
   background: var(--color-primary);
@@ -333,6 +362,21 @@ textarea {
   margin-top: 38px;
 }
 
+#noData {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  margin-top: 38px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: 24px;
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
 #root>ul>li {
   min-width: 0;
   border: 1px solid var(--color-border);
@@ -362,6 +406,17 @@ textarea {
 
 .pagination button {
   border-radius: 12px;
+}
+
+.pagination-ellipsis {
+  display: inline-flex;
+  min-width: 24px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-weight: 650;
+  user-select: none;
 }
 
 .card-summary {
@@ -608,6 +663,20 @@ textarea {
     padding-top: 16px;
   }
 
+  #root>header {
+    flex-wrap: wrap;
+  }
+
+  #root>header a {
+    width: 100%;
+  }
+
+  #buttonWrapper {
+    width: 100%;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+
   .filter form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -653,6 +722,7 @@ textarea {
   }
 
   #root>header .signin,
+  #root>header .logout,
   #root>header .filter-toggle {
     width: calc(50% - 10px);
     min-width: 0;
@@ -660,6 +730,17 @@ textarea {
 
   #root>header .filter-toggle {
     margin-left: 0;
+  }
+
+  #root>header #buttonWrapper .signin,
+  #root>header #buttonWrapper .logout,
+  #root>header #buttonWrapper .filter-toggle {
+    flex: 1 1 0;
+  }
+
+  #root>header #buttonWrapper .header-user {
+    flex: 1 0 100%;
+    text-align: right;
   }
 
   .filter {

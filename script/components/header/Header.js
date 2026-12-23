@@ -1,5 +1,5 @@
 import Button from "../button/Button.js";
-import { createCardModal, signInModal } from '../modal/Modal.js'
+import { createCardModal, signInModal, signUpModal } from '../modal/Modal.js'
 import api from "../../API/api.js";
 
 class Header {
@@ -8,16 +8,35 @@ class Header {
     }
     render() {
         this.header = document.createElement('header');
+        const buttonWrapper = document.createElement('div')
+        buttonWrapper.id = 'buttonWrapper'
 
         if (api.token) {
+            const userLabel = document.createElement('span');
+            userLabel.className = 'header-user';
+            userLabel.textContent = api.user?.name || '';
+            buttonWrapper.append(userLabel);
+
             this.button = new Button({
-                title: 'create card',id:'create card', className: 'signin', onClick: () => {
+                title: 'create card',id:'create-card', className: 'signin', onClick: () => {
                     createCardModal.modalOpen()
                 }
             })
+            buttonWrapper.append(this.button.render())
+
+            this.button = new Button({
+                title: 'Log out',
+                id: 'headerLogout',
+                className: 'logout',
+                onClick: () => {
+                    localStorage.removeItem('token');
+                    api.token = null;
+                    api.user = null;
+                    window.location.reload();
+                }
+            })
+            buttonWrapper.append(this.button.render())
         }
-
-
 
         if (!api.token) {
             this.button = new Button({
@@ -27,7 +46,17 @@ class Header {
 
             } })
 
+            buttonWrapper.append(this.button.render())
+            this.button = new Button({
+                title: 'Sign up',id:'headerSignup', className: 'signin', onClick: () => {
+
+                    signUpModal.modalOpen()
+
+            } })
+            buttonWrapper.append(this.button.render())
         }
+
+
 
         
         this.header.insertAdjacentHTML('beforeend',
@@ -37,8 +66,8 @@ class Header {
                 </a>
             `
         )
-        this.header.append(this.button.render())
-    
+        this.header.append(buttonWrapper)
+        
         return this.header
     }
 }

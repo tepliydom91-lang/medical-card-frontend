@@ -7,7 +7,7 @@ export function clearFormErrors(form) {
 
 export function showFormError(form, error) {
     clearFormErrors(form);
-
+console.log(error)
     const fieldErrors = error.errors || [];
     fieldErrors.forEach(({ field, message }) => {
         const input = form.elements.namedItem(field);
