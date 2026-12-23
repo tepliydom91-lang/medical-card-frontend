@@ -2,8 +2,8 @@ class API {
     constructor() {
         this.token = localStorage.getItem("token") || null;
         this.user = null;
-        // this.baseURL = "https://medical-card-backend-production.up.railway.app/api"
-        this.baseURL = "http://localhost:3000/api";
+        this.baseURL = "https://medical-card-backend-production.up.railway.app/api"
+        // this.baseURL = "http://localhost:3000/api";
 
         this.URLS = {
             auth: {
