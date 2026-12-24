@@ -33,12 +33,16 @@ class Cards {
         if (!data) {
            return 
         }
+
+        this.noData.remove();
         if (!data.length) {
+            this.ul?.remove();
+            this.ul = null;
+            this.cards = {};
+            this.cardsId = [];
             this.parent.append(this.noData);
             return
         } 
-
-        this.noData.remove();
 
         this.cards = data.reduce((acc, curr) => {
             acc[curr.id] = curr;

@@ -20,6 +20,7 @@ class Pagination {
     }
 
     update({ limit, page, total, totalPages }) {
+        this.searchResults = null;
         this.limit = limit;
         this.page = page;
         this.total = total;
