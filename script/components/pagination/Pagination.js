@@ -29,6 +29,7 @@ class Pagination {
     }
 
     setSearchResults(results) {
+        document.querySelector('#root > ul')?.remove();
         this.searchResults = results;
         this.limit = 9;
         this.page = 1;
