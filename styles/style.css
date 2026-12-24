@@ -573,6 +573,7 @@ textarea {
 .modal-box {
   position: relative;
   width: min(100%, 520px);
+  min-width: 0;
   max-height: min(86vh, 820px);
   overflow-y: auto;
   border: 1px solid rgb(255 255 255 / 70%);
@@ -672,9 +673,26 @@ textarea {
   }
 
   #buttonWrapper {
+    display: grid;
     width: 100%;
-    justify-content: flex-end;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     margin-left: 0;
+  }
+
+  #buttonWrapper .signin,
+  #buttonWrapper .logout,
+  #buttonWrapper .filter-toggle {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  #buttonWrapper .header-user {
+    grid-column: 1 / -1;
+    white-space: normal;
+    text-align: right;
+    overflow-wrap: anywhere;
   }
 
   .filter form {
@@ -709,38 +727,8 @@ textarea {
     flex-wrap: wrap;
   }
 
-  #root>header a {
-    width: 100%;
-  }
-
   #root>header img {
     height: 56px;
-  }
-
-  #root>header .signin {
-    margin-left: 0;
-  }
-
-  #root>header .signin,
-  #root>header .logout,
-  #root>header .filter-toggle {
-    width: calc(50% - 10px);
-    min-width: 0;
-  }
-
-  #root>header .filter-toggle {
-    margin-left: 0;
-  }
-
-  #root>header #buttonWrapper .signin,
-  #root>header #buttonWrapper .logout,
-  #root>header #buttonWrapper .filter-toggle {
-    flex: 1 1 0;
-  }
-
-  #root>header #buttonWrapper .header-user {
-    flex: 1 0 100%;
-    text-align: right;
   }
 
   .filter {
@@ -767,15 +755,17 @@ textarea {
   }
 
   .modal-overlay {
-    align-items: flex-end;
+    align-items: center;
     padding: 12px;
   }
 
   .modal-box {
     width: 100%;
-    max-height: 90vh;
+    max-width: 520px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
     border-radius: 20px;
-    padding: 24px 18px;
+    padding: 24px 16px;
   }
 
   .modal-box h2 {
